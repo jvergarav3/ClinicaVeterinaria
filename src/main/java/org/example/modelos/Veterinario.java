@@ -1,5 +1,7 @@
 package org.example.modelos;
 
+import java.util.ArrayList;
+
 public class Veterinario {
     private int id;
     private String nombre;
@@ -63,7 +65,12 @@ public class Veterinario {
 
     }
 
-    public void recetar(Medicamento m) {
+    public void recetar(Consulta c, Medicamento m) {
+        c.agregarMedicamento(m);
 
+    }
+
+    public Consulta realizarConsulta(int id, String fecha, String diagnostico, Mascota mascota) {
+        return new Consulta(id, fecha, diagnostico, mascota, this, new ArrayList<>());
     }
 }

@@ -76,9 +76,8 @@ public class Main {
     private static Veterinario login(Scanner sc, HashMap<String, Veterinario> veterinarios) {
         System.out.println("-----------------------------------");
         System.out.println(" Inicio de Sesion");
-        System.out.println("-----------------------------------");
-        System.out.println("-----------------------------------");
-        System.out.print("Usuario: ");
+
+        System.out.print("\nUsuario: ");
         String user = sc.nextLine();
 
         System.out.print("Contraseña: ");
@@ -151,11 +150,13 @@ public class Main {
 
         System.out.println("\n--- REGISTRO DE MEDICAMENTOS ---");
 
-        ArrayList<Medicamento> meds = new ArrayList<>();
 
         System.out.print("Cantidad de medicamentos: ");
         int cant = sc.nextInt();
         sc.nextLine();
+
+        int position = consultas.size() + 1;
+        Consulta consulta = vet.realizarConsulta(position, "Hoy", diag, mascotaSeleccionada);
 
         for(int i = 0; i < cant; i++) {
             System.out.println("\nMedicamento #" + (i+1));
@@ -166,20 +167,11 @@ public class Main {
             System.out.print("Dosis: ");
             String dosis = sc.nextLine();
 
-            meds.add(new Medicamento(i+1, nomMed, dosis));
+            Medicamento medicamento = new Medicamento(i+1, nomMed, dosis);
+            vet.recetar(consulta, medicamento);
         }
 
-        int position = consultas.size() + 1;
-        Consulta c = new Consulta(
-                position,
-                "Hoy",
-                diag,
-                mascotaSeleccionada,
-                vet,
-                meds
-        );
-
-        consultas.add(c);
+        consultas.add(consulta);
 
         System.out.println("\n=================================================");
         System.out.println("CONSULTA REGISTRADA EXITOSAMENTE");
@@ -281,6 +273,18 @@ public class Main {
         HashMap<Integer, Propietario> propietarios = createPropietarios(mascotas);
         HashMap<String, Veterinario> veterinarios = createVeterinarios();
         HashMap<Integer, ArrayList<Consulta>> consultas = new HashMap<>();
+
+        System.out.println("--------------------------------------------------------------");
+        System.out.println("Usuarios y contraseñas desiponibles para el inicio de sesion");
+        System.out.println("--------------------------------------------------------------");
+        for(Veterinario v : veterinarios.values()) {
+            System.out.println("---------------------------------------------");
+            System.out.println("Usuario: " + v.getUsuario());
+            System.out.println("Contraseña: " + v.getContrasenia());
+        }
+        System.out.println("---------------------------------------------");
+        System.out.println("Enter para continuar...");
+        sc.nextLine();
 
         Veterinario vet = null;
         int op;
